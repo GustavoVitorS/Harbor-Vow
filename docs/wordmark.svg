@@ -1,0 +1,16 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="758" height="124" viewBox="0 0 758 124">
+<defs>
+<path id="R" fill-rule="evenodd" d="M0 0H48L63 15V60L51 72L67 120H43L30 76H23V120H0ZM23 20V56H37L41 52V24L37 20Z"/>
+</defs>
+<g transform="translate(2 2)" fill="#ffefcd" fill-rule="evenodd">
+<path d="M0 0H23V48H44V0H67V120H44V70H23V120H0Z"/>
+<path transform="translate(74)" d="M0 120L21 0H53L74 120H50L47 99H26L23 120ZM29 79H44L37 22Z"/>
+<use xlink:href="#R" x="156"/>
+<path transform="translate(232)" d="M0 0H49L63 14V48L53 58L65 70V106L51 120H0ZM23 19V49H36L41 44V23L37 19ZM23 68V101H38L42 97V73L37 68Z"/>
+<path transform="translate(307)" d="M0 15L15 0H52L67 15V105L52 120H15L0 105ZM23 24V96L27 100H40L44 96V24L40 20H27Z"/>
+<use xlink:href="#R" x="385"/>
+<g fill="#ff7048">
+<path d="M479 0H503L516 95L529 0H553L531 120H501Z"/>
+<path transform="translate(560)" d="M0 15L15 0H52L67 15V105L52 120H15L0 105ZM23 24V96L27 100H40L44 96V24L40 20H27Z"/>
+<path d="M636 0H659L668 87L684 0H705L721 87L730 0H753L736 120H708L694 48L681 120H653Z"/>
+</g></g></svg>

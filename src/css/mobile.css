@@ -1,0 +1,464 @@
+/* Mobile controls are separate from the desktop HUD. */
+
+.touch-controls, .orientation-gate {
+    display: none;
+}
+
+.touch-device {
+    overscroll-behavior: none;
+}
+
+.touch-device body {
+    overscroll-behavior: none;
+}
+
+.touch-device #app {
+    height: 100dvh;
+}
+
+.touch-device #world {
+    touch-action: none;
+}
+
+.touch-device .orientation-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    text-align: center;
+    color: #e7e5df;
+    background: #0a1119;
+}
+
+.orientation-gate h1 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.orientation-gate p {
+    max-width: 310px;
+    color: #c5c9ca;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+.orientation-gate button {
+    border-radius: 6px;
+    text-align: center;
+}
+
+.orientation-phone {
+    width: 64px;
+    height: 104px;
+    border: 3px solid var(--amber);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    color: var(--amber);
+    animation: landscape-guide 2.5s ease-in-out infinite;
+}
+
+@keyframes landscape-guide {
+    0%, 20% {
+        transform: rotate(0);
+    }
+    65%, 90% {
+        transform: rotate(90deg);
+    }
+    100% {
+        transform: rotate(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orientation-phone {
+        animation: none;
+    }
+}
+
+@media (orientation: landscape) {
+    .touch-device #hud {
+        padding: max(5px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right))
+            max(5px, env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left));
+    }
+    .touch-device .hud-top {
+        gap: 5px;
+        align-items: flex-start;
+        flex-wrap: nowrap;
+    }
+    .touch-device .panel {
+        padding: 4px 6px;
+        box-shadow: none;
+    }
+    .touch-device .player {
+        min-width: 0;
+        gap: 4px;
+    }
+    .touch-device .player > img {
+        width: 32px;
+        height: 40px;
+    }
+    .touch-device .player strong {
+        font-size: 10px;
+    }
+    .touch-device .meter {
+        margin-top: 1px;
+        gap: 3px;
+    }
+    .touch-device .meter > img {
+        width: 10px;
+        height: 10px;
+    }
+    .touch-device .meter > span {
+        width: clamp(34px, 7vw, 76px);
+        height: 4px;
+    }
+    .touch-device .meter small {
+        font-size: 9px;
+        width: 18px;
+    }
+    .touch-device #special-status, .touch-device #partner-status,
+    .touch-device #search-status {
+        font-size: 8px;
+        margin-top: 1px;
+    }
+    .touch-device .objective {
+        width: min(38vw, 390px);
+        max-width: 38vw;
+        order: 0;
+        gap: 1px;
+    }
+    .touch-device .objective strong {
+        font-size: 11px;
+    }
+    .touch-device .objective span {
+        font-size: 10px;
+        line-height: 1.2;
+    }
+    .touch-device .objective small, .touch-device .objective #objective-detail {
+        font-size: 8px;
+    }
+    .touch-device .stats {
+        min-width: 0;
+        max-width: 28vw;
+        margin: 0;
+    }
+    .touch-device .stats > strong {
+        font-size: 15px;
+    }
+    .touch-device .stats small, .touch-device .stats #equipment {
+        font-size: 9px;
+    }
+    .touch-device .stats img {
+        width: 12px;
+        height: 12px;
+    }
+    .touch-device .hud-bottom {
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+    .touch-device .shortcuts {
+        display: none;
+    }
+    .touch-device .minimap {
+        position: absolute;
+        left: max(7px, env(safe-area-inset-left));
+        top: 91px;
+    }
+    .touch-device .minimap canvas {
+        width: clamp(52px, 11vh, 92px);
+        height: clamp(52px, 11vh, 92px);
+    }
+    .touch-device .minimap small {
+        font-size: 6px;
+    }
+    .touch-device .telemetry {
+        position: absolute;
+        bottom: max(4px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        min-width: 0;
+        font-size: 9px;
+    }
+    .touch-device .hint {
+        bottom: 29px;
+        padding: 4px 8px;
+        font-size: 10px;
+        max-width: 34vw;
+    }
+    .touch-device .toast {
+        top: 79px;
+        font-size: 10px;
+        padding: 4px 8px;
+        max-width: 42vw;
+    }
+    .touch-device .touch-controls {
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+        z-index: 5;
+    }
+    .touch-device .joystick {
+        --stick-size: clamp(86px, 31vh, 148px);
+        position: absolute;
+        width: var(--stick-size);
+        height: var(--stick-size);
+        left: max(14px, env(safe-area-inset-left));
+        bottom: max(13px, env(safe-area-inset-bottom));
+        display: grid;
+        place-items: center;
+        background: #0a141bb3;
+        border: 2px solid #b9c5c080;
+        border-radius: 50%;
+        pointer-events: auto;
+        touch-action: none;
+    }
+    .joystick-thumb {
+        width: 42%;
+        height: 42%;
+        border: 2px solid #f1cc83;
+        border-radius: 50%;
+        background: #69786ebf;
+        pointer-events: none;
+        will-change: transform;
+    }
+    /* Compact action cluster, with a dedicated large attack target.
+       Safe-area offsets keep the buttons away from system navigation. */
+    .touch-actions, .touch-utility {
+        position: absolute;
+        display: grid;
+        pointer-events: none;
+    }
+    .touch-actions {
+        --action-size: clamp(42px, 14vh, 64px);
+        --action-gap: clamp(4px, 1vh, 7px);
+        right: max(12px, calc(env(safe-area-inset-right) + 8px));
+        bottom: max(12px, calc(env(safe-area-inset-bottom) + 6px));
+        grid-template-columns: repeat(4, var(--action-size));
+        grid-template-rows: repeat(3, var(--action-size));
+        grid-template-areas:
+            "switch interact vehicle run"
+            "reload brake fire fire"
+            "crouch special fire fire";
+        gap: var(--action-gap);
+        align-items: center;
+        justify-items: center;
+    }
+    .touch-utility {
+        right: max(12px, calc(env(safe-area-inset-right) + 8px));
+        top: max(76px, calc(env(safe-area-inset-top) + 67px));
+        grid-template-columns: repeat(4, clamp(44px, 10vh, 53px));
+        gap: 5px;
+    }
+    .touch-controls button {
+        min-height: 42px;
+        padding: 3px 2px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2px;
+        border-radius: 9px;
+        border: 1px solid #9babaeaa;
+        background: #13202ce8;
+        color: #f4efe4;
+        pointer-events: auto;
+        touch-action: none;
+        text-align: center;
+        -webkit-tap-highlight-color: transparent;
+        box-shadow: inset 0 0 0 1px #ffffff0d, 0 2px 5px #0005;
+    }
+    .touch-controls .touch-icon {
+        width: 21px;
+        height: 21px;
+        flex: 0 0 auto;
+        color: #d6e3df;
+        pointer-events: none;
+    }
+    .touch-controls button small {
+        font-size: clamp(7px, 2.1vh, 10px);
+        line-height: 1.1;
+        pointer-events: none;
+    }
+    .touch-actions button {
+        width: var(--action-size);
+        height: var(--action-size);
+        min-height: 0;
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 30%, #394448eb, #162028ed 72%);
+    }
+    .touch-actions [data-touch-key="KeyT"] { grid-area: switch; }
+    .touch-actions [data-touch-key="KeyF"] { grid-area: interact; }
+    .touch-actions [data-touch-key="KeyE"] { grid-area: vehicle; }
+    .touch-actions [data-touch-key="ShiftLeft"] { grid-area: run; }
+    .touch-actions [data-touch-key="KeyR"] { grid-area: reload; }
+    .touch-actions [data-touch-key="Space"] { grid-area: brake; }
+    .touch-actions [data-touch-key="ControlLeft"] { grid-area: crouch; }
+    .touch-actions [data-touch-key="KeyQ"] { grid-area: special; }
+    .touch-actions [data-touch-key="KeyF"] .touch-icon,
+    .touch-actions [data-touch-key="KeyQ"] .touch-icon,
+    .touch-actions [data-touch-key="ShiftLeft"] .touch-icon {
+        color: #f3d493;
+    }
+    .touch-controls #touch-fire {
+        grid-area: fire;
+        width: calc(var(--action-size) * 1.75);
+        height: calc(var(--action-size) * 1.75);
+        border: 2px solid #e8a260;
+        background: radial-gradient(circle, #553126ed, #251b1af2 78%);
+        box-shadow: 0 0 0 3px #ba723f55, 0 0 14px #ed9c5740;
+    }
+    .touch-controls #touch-fire .touch-icon {
+        width: 34%;
+        height: 34%;
+        color: #ffc18a;
+    }
+    .touch-controls #touch-fire small {
+        font-size: clamp(9px, 2.7vh, 13px);
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+    .touch-controls button.held, .touch-controls button:active,
+    .touch-controls #touch-fire.held, .touch-controls #touch-fire:active {
+        background: #b38c4e;
+        color: #081015;
+    }
+    .touch-controls button.held .touch-icon,
+    .touch-controls #touch-fire.held .touch-icon {
+        color: #081015;
+    }
+    .touch-training {
+        display: none;
+    }
+    .touch-controls.training .touch-actions, .touch-controls.training .joystick,
+    .touch-controls.training .touch-utility {
+        display: none;
+    }
+    .touch-controls.training .touch-training {
+        position: absolute;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        right: max(9px, env(safe-area-inset-right));
+        bottom: max(12px, env(safe-area-inset-bottom));
+        width: min(31vw, 210px);
+    }
+    .touch-training button {
+        min-height: 48px;
+        font-size: 11px;
+    }
+    #touch-mash, #touch-qte {
+        grid-column: 1 / -1;
+    }
+    #touch-qte, .qte #touch-mash {
+        display: none;
+    }
+    .qte #touch-qte {
+        display: flex;
+    }
+    .touch-device .training-hud {
+        bottom: 48px;
+        width: min(36vw, 320px);
+        font-size: 10px;
+        gap: 4px;
+    }
+    .touch-device .training-hud small {
+        font-size: 9px;
+    }
+    .touch-device .training-track {
+        height: 10px;
+    }
+    .touch-device .menu-content {
+        width: min(47vw, 480px);
+        padding: 10px max(15px, env(safe-area-inset-left));
+    }
+    .touch-device .menu .logo {
+        max-height: 19vh;
+    }
+    .touch-device .menu nav {
+        gap: 3px;
+    }
+    .touch-device .menu nav button {
+        padding: 6px 12px;
+        font-size: 13px;
+        min-height: 29px;
+    }
+    .touch-device .eyebrow, .touch-device .version {
+        font-size: 9px;
+    }
+    .touch-device .menu .menu-audio {
+        margin-top: 5px;
+        padding: 5px 9px;
+    }
+    .touch-device .menu .version {
+        margin-top: 5px;
+    }
+    .touch-device .dialogue-box {
+        left: 3%;
+        right: 3%;
+        bottom: 3%;
+        grid-template-columns: 54px 1fr;
+        min-height: 0;
+        padding: 7px;
+        gap: 8px;
+    }
+    .touch-device .dialogue-box > img {
+        max-height: 78px;
+    }
+    .touch-device .dialogue-box p {
+        font-size: clamp(12px, 3.5vh, 17px);
+        margin: 4px 0 6px;
+    }
+    .touch-device .dialogue-actions button {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+    .touch-device .modal {
+        max-height: 92dvh;
+        width: min(88vw, 690px);
+    }
+    .touch-device .modal-header h2 {
+        font-size: 17px;
+    }
+    .touch-device .modal #modal-body {
+        padding-top: 8px;
+        gap: 5px;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 340px) {
+    .touch-device .minimap {
+        top: 79px;
+    }
+    .touch-device .touch-utility {
+        top: max(66px, calc(env(safe-area-inset-top) + 58px));
+    }
+    .touch-device .touch-utility button {
+        min-height: 34px;
+    }
+    .touch-device .touch-utility button small {
+        font-size: 7px;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 300px) {
+    .touch-device .touch-actions {
+        --action-size: 38px;
+        --action-gap: 3px;
+        bottom: max(6px, env(safe-area-inset-bottom));
+    }
+    .touch-device .touch-actions .touch-icon {
+        width: 17px;
+        height: 17px;
+    }
+}

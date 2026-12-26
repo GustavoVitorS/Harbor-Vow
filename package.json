@@ -1,0 +1,9 @@
+{
+  "name": "harbor-vow-chapter-i",
+  "version": "0.4.7",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
