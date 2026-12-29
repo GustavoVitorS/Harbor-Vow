@@ -17,7 +17,7 @@ An independent 2D open-world action-adventure game built with native web technol
 ![Canvas 2D](https://img.shields.io/badge/Canvas-2D-222222?style=for-the-badge)
 [![YouTube](https://img.shields.io/badge/YouTube-Vigu_Studio-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@ViguStudio)
 
-[**Watch Vigu Studio on YouTube**](https://www.youtube.com/@ViguStudio) · [Play locally](#getting-started) · [Development tutorial](#how-we-built-the-game) · [Roadmap](#roadmap) · [Contribute](#contributing)
+[**Watch Vigu Studio on YouTube**](https://www.youtube.com/watch?v=AbN5Xf8Ft8o&t=2s) · [Play locally](#getting-started) · [Development tutorial](#how-we-built-the-game) · [Roadmap](#roadmap) · [Contribute](#contributing)
 
 </div>
 
